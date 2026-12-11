@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tesla authorization code</title>
+<meta name="robots" content="noindex"></head>
+<body>
+<h1>Tesla authorization callback</h1>
+<p>Authorization code (copy it and send it to your assistant; it is single-use and expires quickly):</p>
+<pre id="code" style="white-space:pre-wrap;word-break:break-all;font-size:1.1em">(no code in the URL)</pre>
+<p id="err"></p>
+<script>
+var p = new URLSearchParams(location.search);
+if (p.get("code")) { document.getElementById("code").textContent = p.get("code"); }
+if (p.get("error")) { document.getElementById("err").textContent = "Error: " + p.get("error") + " " + (p.get("error_description")||""); }
+if (p.get("state")) { document.getElementById("err").textContent += " state=" + p.get("state"); }
+</script>
+</body></html>
